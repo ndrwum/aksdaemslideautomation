@@ -23,6 +23,7 @@ class WorshipPilotTest(unittest.TestCase):
         self.assertTrue(all(style == {"magnitude": 50, "unit": "PT"} for style in styles))
         self.assertIn("[REVIEW] Verify wording.", texts)
         self.assertFalse(any("Sermon" in text for text in texts))
+        self.assertTrue(all(r["updateShapeProperties"]["fields"] == "autofit.autofitType,contentAlignment" for r in batch if "updateShapeProperties" in r))
         self.assertEqual(batch[-1], {"deleteObject": {"objectId": "fictional_seed"}})
 
     def test_em_only_and_unknown_review(self):

@@ -235,7 +235,7 @@ def make_batch(pages, theme, presentation, fingerprint):
                         },
                     }},
                     {"updateShapeProperties": {
-                        "objectId": shape, "fields": "autofit,contentAlignment",
+                        "objectId": shape, "fields": "autofit.autofitType,contentAlignment",
                         "shapeProperties": {"autofit": {"autofitType": "NONE"}, "contentAlignment": "MIDDLE"},
                     }},
                     {"insertText": {"objectId": shape, "text": line}},
