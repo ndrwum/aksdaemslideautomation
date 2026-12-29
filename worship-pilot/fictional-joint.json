@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-02", "service": "JOINT", "communion": true,
+  "items": [
+    {"kind": "item", "en": "Call to Worship", "ko": "예배로 부르심", "reference": ""},
+    {"kind": "hymn", "en": "Opening Song · Test 01", "ko": "첫 찬양 · 시험 01", "reference": "Test 01"},
+    {"kind": "scripture", "en": "Scripture · Sample 2:3", "ko": "성경 봉독 · 예시 2:3", "reference": "Sample 2:3"},
+    {"kind": "communion", "en": "Communion", "ko": "성찬식", "reference": ""},
+    {"kind": "communion", "en": "Prayer of Thanksgiving", "ko": "감사의 기도", "reference": ""},
+    {"kind": "item", "en": "May we take time to listen with care, to welcome our neighbors, and to remember those who could not join us today.", "ko": "우리 이웃을 따뜻하게 맞이하고 서로의 이야기에 귀를 기울이며 오늘 함께하지 못한 분들을 기억합시다.", "reference": ""},
+    {"kind": "item", "en": "Benediction", "ko": "축도", "reference": ""}
+  ]
+}
