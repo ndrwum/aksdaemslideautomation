@@ -1,6 +1,10 @@
 name: Verify fictional pilot
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - worship-pilot/**
+      - .github/workflows/worship-pilot-test.yml
 permissions:
   contents: read
 jobs:
