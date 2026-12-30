@@ -1,4 +1,5 @@
 import copy
+import json
 import os
 import unittest
 
@@ -50,7 +51,7 @@ class WorshipPilotTest(unittest.TestCase):
         }}
         result = render_event(event, self.font)
         self.assertEqual(len(result["slideIds"]), 11)
-        self.assertEqual(result["batch"]["writeControl"]["requiredRevisionId"], "revision_1")
+        self.assertEqual(json.loads(result["batchJson"])["writeControl"]["requiredRevisionId"], "revision_1")
         del event["client_payload"]["draft"]["revisionId"]
         with self.assertRaises(ValueError):
             render_event(event, self.font)

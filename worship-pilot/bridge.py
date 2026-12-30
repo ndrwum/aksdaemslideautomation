@@ -33,7 +33,7 @@ def render_event(event, font):
     return {
         "job": job,
         "draftId": draft["presentationId"],
-        "batch": batch,
+        "batchJson": json.dumps(batch, ensure_ascii=False, separators=(",", ":")),
         "slideIds": [r["createSlide"]["objectId"] for r in batch["requests"] if "createSlide" in r],
     }
 

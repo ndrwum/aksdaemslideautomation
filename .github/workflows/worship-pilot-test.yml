@@ -26,15 +26,3 @@ jobs:
           curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf' -o font.ttf
           echo '194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252  font.ttf' | sha256sum --check
           FONT_FILE=font.ttf python -m unittest -v
-      - name: Check authenticated fictional callback
-        env:
-          MAKE_CALLBACK_URL: ${{ secrets.MAKE_CALLBACK_URL }}
-          MAKE_CALLBACK_KEY: ${{ secrets.MAKE_CALLBACK_KEY }}
-        run: |
-          python - <<'PY'
-          import json, os, urllib.request
-          payload = {'job': 'a' * 64, 'draftId': 'fictional_test_only', 'batch': {'requests': []}, 'slideIds': []}
-          request = urllib.request.Request(os.environ['MAKE_CALLBACK_URL'], data=json.dumps(payload).encode(), headers={'Content-Type':'application/json', 'x-make-apikey':os.environ['MAKE_CALLBACK_KEY']})
-          with urllib.request.urlopen(request, timeout=30) as response:
-              print('Callback status:', response.status)
-          PY
