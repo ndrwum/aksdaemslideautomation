@@ -34,14 +34,18 @@ def main():
             raise ValueError("Set FONT_FILE to the approved local Noto Sans KR font")
         event = {"client_payload": {"job": a.job_id, "plan": load(Path(__file__).parent / "fictional-joint.json"),
                   "draft": {"presentationId": a.draft_id, "revisionId": "fictional-local-revision"}}}
-        result = render_event(event, Path(font))
-        out = Path(a.output)
-        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(result, stream, ensure_ascii=False)
-        ledger.finish(a.job_id, "needs_review")
-        print(f"Prepared fictional local draft payload: {out}")
-        return 0
+        try:
+            result = render_event(event, Path(font))
+            out = Path(a.output)
+            fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(result, stream, ensure_ascii=False)
+            ledger.finish(a.job_id, "needs_review")
+            print(f"Prepared fictional local draft payload: {out}")
+            return 0
+        except Exception:
+            ledger.finish(a.job_id, "needs_reconciliation")
+            raise
     finally:
         ledger.close()
 
