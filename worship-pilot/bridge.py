@@ -29,12 +29,16 @@ def render_event(event, font):
     theme = load(HERE / "theme.json")
     pages = make_pages(plan, theme, load(HERE / "approved-sources.json"), font)
     batch = make_batch(pages, theme, draft, job)
+    requests = batch.get("requests")
+    slide_ids = [r["createSlide"]["objectId"] for r in requests or [] if isinstance(r, dict) and isinstance(r.get("createSlide"), dict) and r["createSlide"].get("objectId")]
+    if not isinstance(requests, list) or not slide_ids or len(slide_ids) != len(set(slide_ids)):
+        raise ValueError("Expected a complete batch with unique slide object IDs")
     batch["writeControl"] = {"requiredRevisionId": draft["revisionId"]}
     return {
         "job": job,
         "draftId": draft["presentationId"],
         "batchJson": json.dumps(batch, ensure_ascii=False, separators=(",", ":")),
-        "slideIds": [r["createSlide"]["objectId"] for r in batch["requests"] if "createSlide" in r],
+        "slideIds": slide_ids,
     }
 
 

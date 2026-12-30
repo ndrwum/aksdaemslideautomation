@@ -2,6 +2,7 @@ import copy
 import json
 import os
 import unittest
+from unittest.mock import patch
 
 from bridge import render_event
 from worship import HERE, load, make_batch, make_pages
@@ -59,6 +60,13 @@ class WorshipPilotTest(unittest.TestCase):
         event["client_payload"]["plan"] = load(HERE / "fictional-em.json")
         with self.assertRaises(ValueError):
             render_event(event, self.font)
+
+    def test_bridge_rejects_empty_or_ambiguous_slide_ids(self):
+        event = {"client_payload": {"job": "e" * 32, "plan": self.joint,
+                 "draft": {**self.draft, "presentationId": "fictional_draft", "revisionId": "revision_1"}}}
+        with patch("bridge.make_batch", return_value={"requests": []}):
+            with self.assertRaises(ValueError):
+                render_event(event, self.font)
 
 
 if __name__ == "__main__":
