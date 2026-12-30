@@ -1,0 +1,8 @@
+{
+  "date": "2027-01-09", "service": "EM", "communion": false,
+  "items": [
+    {"kind": "item", "en": "Invocation", "ko": "기원", "reference": ""},
+    {"kind": "sermon", "en": "Sermon · Sample Title", "ko": "", "reference": ""},
+    {"kind": "item", "en": "Benediction", "ko": "", "reference": ""}
+  ]
+}
