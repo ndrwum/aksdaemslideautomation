@@ -26,15 +26,23 @@ jobs:
           curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf' -o font.ttf
           echo '194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252  font.ttf' | sha256sum --check
           FONT_FILE=font.ttf python -m unittest -v
-      - name: Detect fictional callback schema
+      - name: Render and send fictional pilot
         env:
           MAKE_CALLBACK_URL: ${{ secrets.MAKE_CALLBACK_URL }}
           MAKE_CALLBACK_KEY: ${{ secrets.MAKE_CALLBACK_KEY }}
         run: |
-          python - <<'PY'
-          import json, os, urllib.request
-          payload = {'job': 'a' * 64, 'draftId': 'fictional_test_only', 'batchJson': json.dumps({'requests': []}), 'slideIds': ['fictional_slide']}
-          request = urllib.request.Request(os.environ['MAKE_CALLBACK_URL'], data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json', 'x-make-apikey': os.environ['MAKE_CALLBACK_KEY']})
-          with urllib.request.urlopen(request, timeout=30) as response:
-              print('Callback status:', response.status)
-          PY
+          python - <<'END'
+          import json
+          from pathlib import Path
+          from bridge import render_event, callback
+          from worship import load
+          draft = load('fictional-presentation.json')
+          draft.update({'presentationId': '1FfFP6aDU9e6CBDM_H3doUdLyErNrgT171NikqD8mQPw', 'revisionId': 'fictional_test', 'slides': []})
+          event = {'client_payload': {'job': 'd' * 64, 'plan': load('fictional-joint.json'), 'draft': draft}}
+          result = render_event(event, Path('font.ttf'))
+          batch = json.loads(result['batchJson'])
+          del batch['writeControl']
+          result['batchJson'] = json.dumps(batch, ensure_ascii=False)
+          callback(result)
+          print('Sent fictional slides:', len(result['slideIds']))
+          END
